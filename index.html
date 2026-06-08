@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huella Ecológica · Comfandi Calipso 7.2</title>
+  <meta name="description" content="Proyecto escolar sobre la Huella Ecológica y el ODS 12 — Grado 7.2, Colegio Comfandi Calipso." />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ LOADER DE INICIO ============ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-orb"></div>
+    <p class="loader-text">Cargando experiencia<span class="dots"></span></p>
+  </div>
+
+  <!-- ============ CURSOR PERSONALIZADO ============ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============ FONDO DE PARTÍCULAS ============ -->
+  <canvas id="particles"></canvas>
+
+  <!-- ============ BARRA DE PROGRESO DE SCROLL ============ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============ NAVEGACIÓN FIJA ============ -->
+  <header class="navbar" id="navbar">
+    <a href="#inicio" class="nav-logo">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6"/>
+        </svg>
+      </span>
+      <span class="logo-text">EcoHuella</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#que-es">¿Qué es?</a>
+      <a href="#problemas">Problemas</a>
+      <a href="#ods12">ODS 12</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#galeria">Galería</a>
+      <a href="#juegos">Juegos</a>
+      <a href="#integrantes">Integrantes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <p class="hero-tag reveal">Proyecto Ambiental · Grado 7.2</p>
+      <h1 class="hero-title">
+        <span class="line reveal">Tu</span>
+        <span class="line reveal accent">Huella Ecológica</span>
+        <span class="line reveal">deja rastro</span>
+      </h1>
+      <p class="hero-sub reveal">
+        Todo lo que hacemos consume un pedacito del planeta. Aprende a ver
+        ese rastro, a medirlo y a hacerlo más pequeño antes de que sea tarde.
+      </p>
+      <div class="hero-buttons reveal">
+        <a href="#que-es" class="btn btn-primary">Empezar</a>
+        <a href="#soluciones" class="btn btn-ghost">Ver soluciones</a>
+      </div>
+    </div>
+    <a href="#que-es" class="scroll-hint" aria-label="Desliza hacia abajo">
+      <span class="mouse"><span class="wheel"></span></span>
+      <span class="scroll-text">Desliza</span>
+    </a>
+  </section>
+
+  <!-- ============ ¿QUÉ ES LA HUELLA ECOLÓGICA? ============ -->
+  <section class="section" id="que-es">
+    <div class="section-head reveal">
+      <span class="eyebrow">El concepto</span>
+      <h2 class="section-title">¿Qué es la Huella Ecológica?</h2>
+      <p class="section-lead">
+        Imagina sumar toda la tierra, el agua y los bosques que hacen falta
+        para darte lo que usas cada día. Ese total es tu huella: la porción
+        de planeta que tu forma de vivir necesita.
+      </p>
+    </div>
+
+    <div class="cards-grid">
+      <article class="card reveal" data-tilt>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </div>
+        <h3>Qué es</h3>
+        <p>Una medida que convierte nuestras costumbres en cantidad de naturaleza utilizada.</p>
+      </article>
+      <article class="card reveal" data-tilt>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V6l5 3v11"/><path d="M7 20v-3M12 20v-3M17 20v-3"/></svg>
+        </div>
+        <h3>De dónde sale</h3>
+        <p>Crece cada vez que usamos luz, agua, comida, transporte y dejamos basura atrás.</p>
+      </article>
+      <article class="card reveal" data-tilt>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.3 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        </div>
+        <h3>Qué provoca</h3>
+        <p>Un clima descontrolado, animales sin hogar, bosques que caen y recursos que se agotan.</p>
+      </article>
+      <article class="card reveal" data-tilt>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 3 4-6"/></svg>
+        </div>
+        <h3>El dato</h3>
+        <p>Necesitaríamos 1.7 Tierras para mantener el ritmo de consumo actual; solo tenemos una.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTADOR DE IMPACTO ============ -->
+  <section class="counters" id="impacto">
+    <div class="section-head reveal">
+      <span class="eyebrow">El planeta en cifras</span>
+      <h2 class="section-title">Las cifras que preocupan</h2>
+    </div>
+    <div class="counter-grid">
+      <div class="counter-item reveal">
+        <span class="counter-num" data-target="1.7" data-decimals="1">0</span>
+        <span class="counter-label">Tierras se necesitarían para nuestro nivel de consumo</span>
+      </div>
+      <div class="counter-item reveal">
+        <span class="counter-num" data-target="8000000" data-suffix="">0</span>
+        <span class="counter-label">Toneladas de plástico terminan en el océano cada año</span>
+      </div>
+      <div class="counter-item reveal">
+        <span class="counter-num" data-target="40" data-suffix="%">0</span>
+        <span class="counter-label">De los alimentos del mundo se tiran sin consumir</span>
+      </div>
+      <div class="counter-item reveal">
+        <span class="counter-num" data-target="10" data-suffix=" millones">0</span>
+        <span class="counter-label">De hectáreas de bosque se pierden año tras año</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEMAS AMBIENTALES ============ -->
+  <section class="section" id="problemas">
+    <div class="section-head reveal">
+      <span class="eyebrow">Las amenazas</span>
+      <h2 class="section-title">Problemas Ambientales</h2>
+      <p class="section-lead">
+        Una huella demasiado grande pasa factura: surgen problemas que
+        golpean a cada rincón del planeta y a quienes lo habitamos.
+      </p>
+    </div>
+
+    <div class="problem-list">
+      <div class="problem-row reveal">
+        <span class="problem-index">01</span>
+        <div class="problem-body">
+          <h3>Cambio climático</h3>
+          <p>Demasiados gases atrapan el calor, suben la temperatura y descontrolan el clima de siempre.</p>
+        </div>
+      </div>
+      <div class="problem-row reveal">
+        <span class="problem-index">02</span>
+        <div class="problem-body">
+          <h3>Contaminación</h3>
+          <p>La basura, los plásticos y el humo envenenan poco a poco el aire, los ríos y la tierra.</p>
+        </div>
+      </div>
+      <div class="problem-row reveal">
+        <span class="problem-index">03</span>
+        <div class="problem-body">
+          <h3>Deforestación</h3>
+          <p>Cada árbol que cae deja sin casa a miles de especies y debilita el filtro natural de CO₂.</p>
+        </div>
+      </div>
+      <div class="problem-row reveal">
+        <span class="problem-index">04</span>
+        <div class="problem-body">
+          <h3>Pérdida de biodiversidad</h3>
+          <p>Sin sus hábitats, muchísimas especies se extinguen y rompen el equilibrio de la vida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ODS 12 ============ -->
+  <section class="section ods" id="ods12">
+    <div class="section-head reveal">
+      <span class="eyebrow">Objetivos de Desarrollo Sostenible</span>
+      <h2 class="section-title">ODS 12: Producción y Consumo Responsable</h2>
+      <p class="section-lead">
+        Su idea es sencilla pero poderosa: vivir bien sin gastar de más,
+        produciendo y consumiendo de manera que el planeta pueda con ello.
+      </p>
+    </div>
+
+    <div class="ods-layout">
+      <div class="ods-badge reveal">
+        <div class="ods-badge-inner">
+          <span class="ods-num">12</span>
+          <span class="ods-name">Producción y Consumo Responsable</span>
+        </div>
+      </div>
+
+      <div class="ods-info">
+        <h3 class="reveal">Lo que busca lograr</h3>
+        <ul class="ods-points">
+          <li class="reveal">Aprovechar los recursos naturales sin agotarlos.</li>
+          <li class="reveal">Tirar mucha menos comida a la basura.</li>
+          <li class="reveal">Producir menos residuos reciclando y reutilizando.</li>
+          <li class="reveal">Que las fábricas contaminen lo menos posible.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Timeline interactivo -->
+    <div class="timeline">
+      <h3 class="timeline-title reveal">Las 4R del consumo responsable</h3>
+      <div class="timeline-track">
+        <div class="tl-item reveal">
+          <span class="tl-dot"></span>
+          <span class="tl-year">Reducir</span>
+          <p>Comprar y gastar solo lo justo para evitar el desperdicio.</p>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-dot"></span>
+          <span class="tl-year">Reutilizar</span>
+          <p>Volver a usar las cosas en lugar de tirarlas enseguida.</p>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-dot"></span>
+          <span class="tl-year">Reciclar</span>
+          <p>Transformar lo desechado en materia prima para algo nuevo.</p>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-dot"></span>
+          <span class="tl-year">Recuperar</span>
+          <p>Devolverle la vida a la naturaleza y aprovechar su energía.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOLUCIONES ============ -->
+  <section class="section" id="soluciones">
+    <div class="section-head reveal">
+      <span class="eyebrow">Manos a la obra</span>
+      <h2 class="section-title">Soluciones para reducir tu huella</h2>
+      <p class="section-lead">
+        La buena noticia: la huella también se puede achicar. Con gestos
+        sencillos repetidos a diario, cada persona marca la diferencia.
+      </p>
+    </div>
+
+    <div class="solution-grid">
+      <article class="solution-card reveal" data-tilt>
+        <div class="solution-emoji" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.8a2 2 0 0 1-1.7-3l1.5-2.6M11 5l1.1-1.9a2 2 0 0 1 3.4 0L17 5.6M16.8 9.5l1.4-2.4 2.5 1.4M20.7 8.5 22 16a2 2 0 0 1-1.9 3H17M7.3 14.5l-2.5 1.4M5.2 7.6 7 5.6 9.5 7M3.3 13.5 5 5.6"/><path d="m6 9 1.3 4.5L11 13M14 19l2.5-3.8 3.5 1.3M11 5l-2.7 4"/></svg>
+        </div>
+        <h3>Reciclaje</h3>
+        <p>Clasifica orgánicos, plástico, vidrio y papel para que cada cosa vuelva a servir.</p>
+      </article>
+      <article class="solution-card reveal" data-tilt>
+        <div class="solution-emoji" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.3 6 10.3a6 6 0 0 1-12 0c0-4 6-10.3 6-10.3Z"/></svg>
+        </div>
+        <h3>Ahorro de agua</h3>
+        <p>No dejes la llave abierta, repara los goteos y reaprovecha el agua cuando puedas.</p>
+      </article>
+      <article class="solution-card reveal" data-tilt>
+        <div class="solution-emoji" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 17.5 12 9l-2.5 4H14M9.5 13 11 7h3M14 7l1.5 1"/></svg>
+        </div>
+        <h3>Transporte sostenible</h3>
+        <p>Caminar, pedalear o usar el bus suma menos humo y un aire más limpio para todos.</p>
+      </article>
+      <article class="solution-card reveal" data-tilt>
+        <div class="solution-emoji" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12.5a1.5 1.5 0 0 0 1.5 1.2h8.5a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>
+        </div>
+        <h3>Consumo responsable</h3>
+        <p>Piensa antes de comprar, elige lo local y olvídate del plástico de usar y tirar.</p>
+      </article>
+      <article class="solution-card reveal" data-tilt>
+        <div class="solution-emoji" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+        </div>
+        <h3>Energía limpia</h3>
+        <p>Desconecta lo que no uses, deja entrar la luz del sol y prefiere energías renovables.</p>
+      </article>
+      <article class="solution-card reveal" data-tilt>
+        <div class="solution-emoji" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15c-3 0-5-2-5-5 0-3 5-8 5-8s5 5 5 8c0 3-2 5-5 5Z"/><path d="M12 15c0-2.5-1.5-4-4-4.5M12 18c0-2 1.2-3.2 3.2-3.5"/></svg>
+        </div>
+        <h3>Cuidar la naturaleza</h3>
+        <p>Siembra, protege los parques y trata con respeto a cada animal y planta que veas.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ GALERÍA MULTIMEDIA ============ -->
+  <section class="section gallery-section" id="galeria">
+    <div class="section-head reveal">
+      <span class="eyebrow">Inspiración visual</span>
+      <h2 class="section-title">Galería del medio ambiente</h2>
+    </div>
+
+    <div class="gallery">
+      <figure class="gallery-item parallax reveal" data-speed="0.12">
+        <div class="g-img g-forest"></div>
+        <figcaption>Los bosques nos dan el aire que respiramos</figcaption>
+      </figure>
+      <figure class="gallery-item parallax reveal" data-speed="0.2">
+        <div class="g-img g-recycle"></div>
+        <figcaption>Reciclar hoy es cuidar el mañana</figcaption>
+      </figure>
+      <figure class="gallery-item parallax reveal" data-speed="0.16">
+        <div class="g-img g-water"></div>
+        <figcaption>Cada gota de agua es vida</figcaption>
+      </figure>
+      <figure class="gallery-item parallax reveal" data-speed="0.24">
+        <div class="g-img g-solar"></div>
+        <figcaption>El sol, una fuente que no se acaba</figcaption>
+      </figure>
+      <figure class="gallery-item parallax reveal" data-speed="0.14">
+        <div class="g-img g-wind"></div>
+        <figcaption>El viento impulsa un futuro limpio</figcaption>
+      </figure>
+      <figure class="gallery-item parallax reveal" data-speed="0.22">
+        <div class="g-img g-earth"></div>
+        <figcaption>La Tierra es el hogar de todos</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ JUEGOS DE LOS GRUPOS ============ -->
+  <section class="section" id="juegos">
+    <div class="section-head reveal">
+      <span class="eyebrow">Aprender jugando</span>
+      <h2 class="section-title">Juegos de los grupos</h2>
+      <p class="section-lead">
+        Cada grupo construyó su propio juego sobre el cuidado del planeta.
+        Dale a "Jugar" y demuestra cuánto sabes sobre la huella ecológica.
+      </p>
+    </div>
+
+    <div class="games-grid">
+
+  <!-- GRUPO 1 -->
+  <article class="game-card reveal full-card" data-tilt>
+    <div class="game-thumb">
+      <span class="game-num">01</span>
+    </div>
+
+    <div class="game-body">
+      <h3>Grupo 1</h3>
+      <p>Juego del Grupo 1 sobre la huella ecológica.</p>
+
+      <div class="iframe-container">
+        <iframe 
+          src="https://scratch.mit.edu/projects/1328324634/embed"
+          allowtransparency="true"
+          frameborder="0"
+          scrolling="no"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <a class="btn btn-primary game-btn" href="https://scratch.mit.edu/projects/1328324634/" target="_blank" rel="noopener">Jugar en pantalla completa</a>
+    </div>
+  </article>
+
+<!-- GRUPO 2 -->
+  <article class="game-card reveal full-card" data-tilt>
+    <div class="game-thumb">
+      <span class="game-num">02</span>
+    </div>
+
+    <div class="game-body">
+      <h3>Grupo 2</h3>
+      <p>Juego del Grupo 2 sobre la huella ecológica.</p>
+
+      <div class="iframe-container">
+        <iframe 
+          src="https://scratch.mit.edu/projects/1328325464/embed"
+          allowtransparency="true"
+          frameborder="0"
+          scrolling="no"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <a class="btn btn-primary game-btn" href="https://scratch.mit.edu/projects/1328325464/" target="_blank" rel="noopener">Jugar en pantalla completa</a>
+    </div>
+  </article>
+
+<!-- GRUPO 3 -->
+  <article class="game-card reveal full-card" data-tilt>
+    <div class="game-thumb">
+      <span class="game-num">03</span>
+    </div>
+
+    <div class="game-body">
+      <h3>Grupo 3</h3>
+      <p>Proyecto del Grupo 3 en Excel sobre la huella ecológica.</p>
+
+      <a class="btn btn-excel game-btn" href="https://comfandiedu-my.sharepoint.com/:x:/g/personal/maximilianosanchezvivas_est_comfandi_edu_co/IQDIEiws3BvLR5PhEZYoKI1VAcS7v6nYwVrdIKVqBN9K_dk?e=VWp5U5" target="_blank" rel="noopener">
+        <span class="excel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M9 3v18"/>
+            <path d="m13 13 4 4M17 13l-4 4"/>
+          </svg>
+        </span>
+        <span>Abrir proyecto en Excel</span>
+        <span class="excel-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7M9 7h8v8"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </article>
+
+    </div><!-- /.games-grid -->
+  </section>
+
+  <!-- ============ INTEGRANTES ============ -->
+  <section class="section" id="integrantes">
+    <div class="section-head reveal">
+      <span class="eyebrow">El equipo</span>
+      <h2 class="section-title">Creadores del Proyecto</h2>
+      <p class="section-lead">Estudiantes del grado 7.2 — Colegio Comfandi Calipso</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="avatar">V</div><h3>Valeria Ospina Henao</h3><p>Grado 7.2</p></div>
+      <div class="team-card reveal"><div class="avatar">D</div><h3>Danna Salomé Sánchez Rosero</h3><p>Grado 7.2</p></div>
+      <div class="team-card reveal"><div class="avatar">M</div><h3>Maximiliano Sánchez Vivas</h3><p>Grado 7.2</p></div>
+      <div class="team-card reveal"><div class="avatar">S</div><h3>Saray Sandoval Ramírez</h3><p>Grado 7.2</p></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="section contact" id="contacto">
+    <div class="section-head reveal">
+      <span class="eyebrow">Hablemos</span>
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-lead">¿Te quedó alguna duda o quieres dejarnos tu opinión sobre el proyecto? Aquí te leemos.</p>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <div class="field">
+        <input type="text" id="nombre" required />
+        <label for="nombre">Nombre</label>
+      </div>
+      <div class="field">
+        <input type="email" id="correo" required />
+        <label for="correo">Correo electrónico</label>
+      </div>
+      <div class="field">
+        <textarea id="mensaje" rows="4" required></textarea>
+        <label for="mensaje">Mensaje</label>
+      </div>
+      <button type="submit" class="btn btn-primary full">Enviar mensaje</button>
+      <p class="form-feedback" id="formFeedback"></p>
+    </form>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="logo-mark big" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6"/>
+          </svg>
+        </span>
+        <h3>EcoHuella</h3>
+        <p>Proyecto escolar que invita a conocer la huella ecológica y a tomar decisiones más responsables.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Institución</h4>
+        <p>Colegio Comfandi Calipso</p>
+        <p>Grado 7.2</p>
+        <p>Cali, Valle del Cauca</p>
+      </div>
+      <div class="footer-col">
+        <h4>Proyecto</h4>
+        <p>Huella Ecológica</p>
+        <p>ODS 12 · Producción y Consumo Responsable</p>
+        <p>Año 2026</p>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EcoHuella · Grado 7.2 · Colegio Comfandi Calipso. Proyecto escolar sin fines comerciales.</p>
+    </div>
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <button class="to-top" id="toTop" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
